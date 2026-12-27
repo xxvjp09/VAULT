@@ -6,29 +6,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#090D0C">
 <title>VAULT</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: #090D0C;
-  color: #ffffff;
+  color: white;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 main {
   max-width: 600px;
   margin: auto;
-  padding: 28px 20px 110px;
+  padding: 28px 20px 120px;
+  padding-top: calc(28px + env(safe-area-inset-top));
 }
 
 header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 35px;
 }
 
@@ -46,14 +44,10 @@ header {
 }
 
 .balance {
-  font-size: 42px;
-  font-weight: 700;
-  margin: 10px 0;
-}
-
-.subtitle {
-  color: #10B981;
-  font-size: 14px;
+  font-size: clamp(28px, 9vw, 42px);
+  font-weight: 800;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
 }
 
 .card {
@@ -68,6 +62,8 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .card h3 {
@@ -84,6 +80,7 @@ header {
 .amount {
   font-size: 22px;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .green { color: #10B981; }
@@ -91,8 +88,35 @@ header {
 .red { color: #EF4444; }
 
 h2 {
-  font-size: 19px;
-  margin-top: 35px;
+  font-size: 20px;
+  margin-top: 30px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.action {
+  width: 100%;
+  background: #10B981;
+  color: #090D0C;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+input {
+  width: 100%;
+  background: #090D0C;
+  color: white;
+  border: 1px solid #34443B;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+  margin-top: 10px;
 }
 
 nav {
@@ -104,18 +128,35 @@ nav {
   justify-content: space-around;
   background: #101713;
   border-top: 1px solid #26352D;
-  padding: 18px 8px;
-  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  padding: 14px 4px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
 }
 
-nav span {
+nav button {
+  background: none;
+  border: none;
   color: #9CA3AF;
   font-size: 12px;
+  padding: 10px 4px;
 }
 
-nav .active {
+nav button.active {
   color: #10B981;
   font-weight: 700;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.notice {
+  color: #9CA3AF;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#status {
+  font-size: 14px;
+  color: #10B981;
 }
 </style>
 </head>
@@ -125,61 +166,269 @@ nav .active {
 
 <header>
   <div class="logo">VAULT</div>
-  <div class="label">PRIVATE</div>
+  <div class="label">PERSONAL</div>
 </header>
 
-<div class="label">TOTAL NET WORTH</div>
-<div class="balance">$0.00</div>
-<div class="subtitle">Build your future.</div>
+<section id="home" class="page active">
 
-<h2>Financial overview</h2>
+  <div class="label">TOTAL NET WORTH</div>
+  <div class="balance" id="netWorth">$0.00</div>
+  <div class="green">Build your future.</div>
 
-<div class="card">
-  <div class="card-row">
-    <div>
-      <h3>Savings</h3>
-      <p>Build your financial freedom</p>
+  <h2>Financial overview</h2>
+
+  <div class="card" onclick="openPage('savings')">
+    <div class="card-row">
+      <div>
+        <h3>Savings</h3>
+        <p>Build your financial freedom</p>
+      </div>
+      <div class="amount green" id="homeSavings">$0.00</div>
     </div>
-    <div class="amount green">$0.00</div>
   </div>
-</div>
 
-<div class="card">
-  <div class="card-row">
-    <div>
-      <h3>Investments</h3>
-      <p>Grow your wealth</p>
+  <div class="card" onclick="openPage('investments')">
+    <div class="card-row">
+      <div>
+        <h3>Investments</h3>
+        <p>Grow your wealth</p>
+      </div>
+      <div class="amount blue" id="homeInvestments">$0.00</div>
     </div>
-    <div class="amount blue">$0.00</div>
   </div>
-</div>
 
-<div class="card">
-  <div class="card-row">
-    <div>
-      <h3>Debt</h3>
-      <p>Take control of your debt</p>
+  <div class="card" onclick="openPage('debt')">
+    <div class="card-row">
+      <div>
+        <h3>Debt</h3>
+        <p>Take control of your debt</p>
+      </div>
+      <div class="amount red" id="homeDebt">$0.00</div>
     </div>
-    <div class="amount red">$0.00</div>
   </div>
-</div>
 
-<h2>Active challenges</h2>
+  <h2>Active challenges</h2>
 
-<div class="card">
-  <h3>No active challenges</h3>
-  <p>Your savings journey starts here.</p>
-</div>
+  <div class="card">
+    <h3>No active challenges</h3>
+    <p>Savings challenges coming next.</p>
+  </div>
+
+</section>
+
+<section id="savings" class="page">
+  <div class="label">TOTAL SAVINGS</div>
+  <div class="balance green" id="savingsTotal">$0.00</div>
+
+  <div class="card">
+    <h3>Update savings balance</h3>
+    <p>Enter your current total savings.</p>
+    <input id="savingsInput" type="number"
+      min="0" max="1000000000000" step="0.01"
+      inputmode="decimal" placeholder="0.00">
+    <button class="action"
+      onclick="saveBalance('savings')">
+      Save balance
+    </button>
+  </div>
+</section>
+
+<section id="investments" class="page">
+  <div class="label">TOTAL INVESTMENTS</div>
+  <div class="balance blue" id="investmentsTotal">$0.00</div>
+
+  <div class="card">
+    <h3>Update investment value</h3>
+    <p>Enter the current value of your investments.</p>
+    <input id="investmentsInput" type="number"
+      min="0" max="1000000000000" step="0.01"
+      inputmode="decimal" placeholder="0.00">
+    <button class="action"
+      onclick="saveBalance('investments')">
+      Save balance
+    </button>
+  </div>
+</section>
+
+<section id="debt" class="page">
+  <div class="label">TOTAL OUTSTANDING DEBT</div>
+  <div class="balance red" id="debtTotal">$0.00</div>
+
+  <div class="card">
+    <h3>Update debt balance</h3>
+    <p>Enter the total amount you currently owe.</p>
+    <input id="debtInput" type="number"
+      min="0" max="1000000000000" step="0.01"
+      inputmode="decimal" placeholder="0.00">
+    <button class="action"
+      onclick="saveBalance('debt')">
+      Save balance
+    </button>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <h2>Settings</h2>
+
+  <div class="card">
+    <h3>VAULT</h3>
+    <p>Development version 0.2</p>
+  </div>
+
+  <div class="card">
+    <h3>Data storage</h3>
+    <p class="notice">
+      Financial balances are stored locally
+      in this browser. No bank connection.
+      Clearing website data may erase records.
+      Backup and app protection are not yet available.
+    </p>
+  </div>
+</section>
+
+<p id="status" role="status"></p>
 
 </main>
 
 <nav>
-  <span class="active">Home</span>
-  <span>Savings</span>
-  <span>Investments</span>
-  <span>Debt</span>
-  <span>Settings</span>
+  <button id="nav-home" class="active"
+    onclick="openPage('home')">Home</button>
+  <button id="nav-savings"
+    onclick="openPage('savings')">Savings</button>
+  <button id="nav-investments"
+    onclick="openPage('investments')">Investments</button>
+  <button id="nav-debt"
+    onclick="openPage('debt')">Debt</button>
+  <button id="nav-settings"
+    onclick="openPage('settings')">Settings</button>
 </nav>
+
+<script>
+const storageKey = "vaultData";
+
+let data = {
+  savings: 0,
+  investments: 0,
+  debt: 0
+};
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(storageKey)
+  );
+
+  if (saved) {
+    for (const key of Object.keys(data)) {
+      if (
+        Number.isFinite(saved[key]) &&
+        saved[key] >= 0
+      ) {
+        data[key] = saved[key];
+      }
+    }
+  }
+} catch (error) {
+  document.getElementById("status").textContent =
+    "Unable to read saved data.";
+}
+
+function money(value) {
+  return value.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD"
+  });
+}
+
+function render() {
+  const netWorth =
+    data.savings + data.investments - data.debt;
+
+  document.getElementById("netWorth").textContent =
+    money(netWorth);
+
+  document.getElementById("homeSavings").textContent =
+    money(data.savings);
+
+  document.getElementById("homeInvestments").textContent =
+    money(data.investments);
+
+  document.getElementById("homeDebt").textContent =
+    money(data.debt);
+
+  document.getElementById("savingsTotal").textContent =
+    money(data.savings);
+
+  document.getElementById("investmentsTotal").textContent =
+    money(data.investments);
+
+  document.getElementById("debtTotal").textContent =
+    money(data.debt);
+}
+
+function openPage(page) {
+  document.querySelectorAll(".page").forEach(
+    item => item.classList.remove("active")
+  );
+
+  document.querySelectorAll("nav button").forEach(
+    item => item.classList.remove("active")
+  );
+
+  document.getElementById(page)
+    .classList.add("active");
+
+  document.getElementById("nav-" + page)
+    .classList.add("active");
+
+  document.getElementById("status").textContent = "";
+
+  const input = document.getElementById(page + "Input");
+
+  if (input) {
+    input.value = data[page];
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function saveBalance(type) {
+  const input = document.getElementById(type + "Input");
+  const value = Number(input.value);
+
+  if (
+    input.value.trim() === "" ||
+    !input.checkValidity() ||
+    !Number.isFinite(value) ||
+    value < 0
+  ) {
+    alert("Please enter a valid positive amount or zero.");
+    return;
+  }
+
+  const updated = {
+    ...data,
+    [type]: Math.round(value * 100) / 100
+  };
+
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(updated)
+    );
+
+    data = updated;
+    render();
+
+    document.getElementById("status").textContent =
+      "Balance saved successfully.";
+
+  } catch (error) {
+    alert("Unable to save. Check your browser storage settings.");
+  }
+}
+
+render();
+</script>
 
 </body>
 </html>
