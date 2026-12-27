@@ -3,432 +3,750 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090D0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>VAULT</title>
 <style>
+:root {
+  color-scheme: dark;
+  --bg: #090D0C;
+  --card: #151D19;
+  --border: #29372F;
+  --green: #10B981;
+  --blue: #60A5FA;
+  --red: #EF4444;
+  --muted: #9CA3AF;
+}
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
-  background: #090D0C;
+  background: var(--bg);
   color: white;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 }
-
 main {
-  max-width: 600px;
+  max-width: 650px;
   margin: auto;
-  padding: 28px 20px 120px;
-  padding-top: calc(28px + env(safe-area-inset-top));
+  padding: 25px 20px 130px;
+  padding-top: calc(25px + env(safe-area-inset-top));
 }
-
-header {
+header, .row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 35px;
+  justify-content: space-between;
+  gap: 12px;
 }
-
+header { margin-bottom: 32px; }
 .logo {
-  color: #10B981;
-  font-size: 26px;
-  font-weight: 800;
+  color: var(--green);
+  font-size: 27px;
+  font-weight: 900;
   letter-spacing: 6px;
 }
-
+small, .muted {
+  color: var(--muted);
+  line-height: 1.5;
+}
 .label {
-  color: #9CA3AF;
+  color: var(--muted);
   font-size: 12px;
   letter-spacing: 2px;
 }
-
 .balance {
-  font-size: clamp(28px, 9vw, 42px);
+  font-size: clamp(30px, 9vw, 44px);
   font-weight: 800;
   margin: 12px 0;
   overflow-wrap: anywhere;
 }
-
+.green { color: var(--green); }
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+h2 { font-size: 21px; margin-top: 30px; }
+h3 { font-size: 17px; margin: 0 0 8px; }
+p { line-height: 1.5; }
 .card {
-  background: #151D19;
-  border: 1px solid #26352D;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 22px;
-  margin-top: 16px;
-}
-
-.card-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.card h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-}
-
-.card p {
-  margin: 0;
-  color: #9CA3AF;
-  font-size: 13px;
-}
-
-.amount {
-  font-size: 22px;
-  font-weight: 700;
+  padding: 20px;
+  margin: 14px 0;
   overflow-wrap: anywhere;
 }
-
-.green { color: #10B981; }
-.blue { color: #60A5FA; }
-.red { color: #EF4444; }
-
-h2 {
-  font-size: 20px;
-  margin-top: 30px;
-}
-
+.amount { font-size: 21px; font-weight: 750; }
+button, input, select, textarea { font: inherit; }
 button {
-  font: inherit;
+  border: 0;
+  border-radius: 11px;
+  padding: 13px;
   cursor: pointer;
+  font-weight: 650;
 }
-
-.action {
-  width: 100%;
-  background: #10B981;
+.primary {
+  background: var(--green);
   color: #090D0C;
-  border: none;
-  border-radius: 12px;
-  padding: 16px;
-  font-weight: 700;
-  margin-top: 16px;
-}
-
-input {
   width: 100%;
-  background: #090D0C;
-  color: white;
-  border: 1px solid #34443B;
-  border-radius: 12px;
-  padding: 15px;
-  font-size: 16px;
-  margin-top: 10px;
+  margin: 10px 0;
 }
-
+.secondary {
+  background: #26352D;
+  color: white;
+}
+.danger {
+  background: #3B2020;
+  color: #FF8989;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.actions button {
+  flex: 1;
+  font-size: 13px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0 15px;
+  background: var(--bg);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
 nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
+  background: #101713;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-around;
-  background: #101713;
-  border-top: 1px solid #26352D;
-  padding: 14px 4px;
-  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  padding: 12px 3px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 5;
 }
-
 nav button {
-  background: none;
-  border: none;
-  color: #9CA3AF;
-  font-size: 12px;
-  padding: 10px 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 8px 3px;
 }
-
-nav button.active {
-  color: #10B981;
-  font-weight: 700;
+nav button.active { color: var(--green); }
+nav b {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 5px;
 }
-
-.page { display: none; }
-.page.active { display: block; }
-
-.notice {
-  color: #9CA3AF;
-  font-size: 13px;
-  line-height: 1.6;
+.progress {
+  height: 9px;
+  background: #303C35;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
 }
-
-#status {
-  font-size: 14px;
-  color: #10B981;
+.progress div {
+  height: 100%;
+  background: var(--green);
+  border-radius: 20px;
 }
+dialog {
+  width: min(92%, 500px);
+  max-height: 85dvh;
+  overflow: auto;
+  background: var(--card);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+}
+dialog::backdrop { background: #000B; }
+hr { border: 0; border-top: 1px solid var(--border); }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+svg { width: 100%; height: auto; }
 </style>
 </head>
-
 <body>
 <main>
-
 <header>
   <div class="logo">VAULT</div>
-  <div class="label">PERSONAL</div>
+  <button class="secondary" onclick="togglePrivacy()" id="privacy">Hide</button>
 </header>
-
-<section id="home" class="page active">
-
-  <div class="label">TOTAL NET WORTH</div>
-  <div class="balance" id="netWorth">$0.00</div>
-  <div class="green">Build your future.</div>
-
-  <h2>Financial overview</h2>
-
-  <div class="card" onclick="openPage('savings')">
-    <div class="card-row">
-      <div>
-        <h3>Savings</h3>
-        <p>Build your financial freedom</p>
-      </div>
-      <div class="amount green" id="homeSavings">$0.00</div>
-    </div>
-  </div>
-
-  <div class="card" onclick="openPage('investments')">
-    <div class="card-row">
-      <div>
-        <h3>Investments</h3>
-        <p>Grow your wealth</p>
-      </div>
-      <div class="amount blue" id="homeInvestments">$0.00</div>
-    </div>
-  </div>
-
-  <div class="card" onclick="openPage('debt')">
-    <div class="card-row">
-      <div>
-        <h3>Debt</h3>
-        <p>Take control of your debt</p>
-      </div>
-      <div class="amount red" id="homeDebt">$0.00</div>
-    </div>
-  </div>
-
-  <h2>Active challenges</h2>
-
-  <div class="card">
-    <h3>No active challenges</h3>
-    <p>Savings challenges coming next.</p>
-  </div>
-
-</section>
-
-<section id="savings" class="page">
-  <div class="label">TOTAL SAVINGS</div>
-  <div class="balance green" id="savingsTotal">$0.00</div>
-
-  <div class="card">
-    <h3>Update savings balance</h3>
-    <p>Enter your current total savings.</p>
-    <input id="savingsInput" type="number"
-      min="0" max="1000000000000" step="0.01"
-      inputmode="decimal" placeholder="0.00">
-    <button class="action"
-      onclick="saveBalance('savings')">
-      Save balance
-    </button>
-  </div>
-</section>
-
-<section id="investments" class="page">
-  <div class="label">TOTAL INVESTMENTS</div>
-  <div class="balance blue" id="investmentsTotal">$0.00</div>
-
-  <div class="card">
-    <h3>Update investment value</h3>
-    <p>Enter the current value of your investments.</p>
-    <input id="investmentsInput" type="number"
-      min="0" max="1000000000000" step="0.01"
-      inputmode="decimal" placeholder="0.00">
-    <button class="action"
-      onclick="saveBalance('investments')">
-      Save balance
-    </button>
-  </div>
-</section>
-
-<section id="debt" class="page">
-  <div class="label">TOTAL OUTSTANDING DEBT</div>
-  <div class="balance red" id="debtTotal">$0.00</div>
-
-  <div class="card">
-    <h3>Update debt balance</h3>
-    <p>Enter the total amount you currently owe.</p>
-    <input id="debtInput" type="number"
-      min="0" max="1000000000000" step="0.01"
-      inputmode="decimal" placeholder="0.00">
-    <button class="action"
-      onclick="saveBalance('debt')">
-      Save balance
-    </button>
-  </div>
-</section>
-
-<section id="settings" class="page">
-  <h2>Settings</h2>
-
-  <div class="card">
-    <h3>VAULT</h3>
-    <p>Development version 0.2</p>
-  </div>
-
-  <div class="card">
-    <h3>Data storage</h3>
-    <p class="notice">
-      Financial balances are stored locally
-      in this browser. No bank connection.
-      Clearing website data may erase records.
-      Backup and app protection are not yet available.
-    </p>
-  </div>
-</section>
-
-<p id="status" role="status"></p>
-
+<div id="screen"></div>
 </main>
 
-<nav>
-  <button id="nav-home" class="active"
-    onclick="openPage('home')">Home</button>
-  <button id="nav-savings"
-    onclick="openPage('savings')">Savings</button>
-  <button id="nav-investments"
-    onclick="openPage('investments')">Investments</button>
-  <button id="nav-debt"
-    onclick="openPage('debt')">Debt</button>
-  <button id="nav-settings"
-    onclick="openPage('settings')">Settings</button>
-</nav>
+<nav id="navigation"></nav>
+
+<dialog id="modal">
+  <form id="editor">
+    <h2 id="modalTitle"></h2>
+    <div id="fields"></div>
+    <button class="primary" type="submit">Save</button>
+    <button class="secondary" type="button" onclick="closeModal()">Cancel</button>
+  </form>
+</dialog>
+
+<input type="file" id="backupFile" accept=".json,application/json" hidden>
 
 <script>
-const storageKey = "vaultData";
-
-let data = {
-  savings: 0,
-  investments: 0,
-  debt: 0
+const KEY = "vaultVersion1";
+const $ = id => document.getElementById(id);
+const uid = () => crypto.randomUUID();
+const today = () => {
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset()*60000)
+    .toISOString().slice(0,10);
 };
+const round = n => Math.round(n*100)/100;
+const valid = n => typeof n === "number" &&
+  Number.isFinite(n) && n >= 0 && n <= 1e12;
+const esc = v => String(v ?? "").replace(
+  /[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  }[c])
+);
+const currency = n => Number(n).toLocaleString(
+  "en-US", {style:"currency",currency:"USD"}
+);
+let hidden = false;
+const money = n => hidden ? "••••••" : currency(n);
+let page = "home";
+let data;
+let storageOK = true;
 
-try {
-  const saved = JSON.parse(
-    localStorage.getItem(storageKey)
-  );
-
-  if (saved) {
-    for (const key of Object.keys(data)) {
-      if (
-        Number.isFinite(saved[key]) &&
-        saved[key] >= 0
-      ) {
-        data[key] = saved[key];
-      }
-    }
-  }
-} catch (error) {
-  document.getElementById("status").textContent =
-    "Unable to read saved data.";
+function fresh() {
+  return {
+    version:1, savings:[], investments:[],
+    debts:[], goals:[], history:[], snapshots:[]
+  };
 }
 
-function money(value) {
-  return value.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD"
+function migrate() {
+  const d = fresh();
+  const old = JSON.parse(
+    localStorage.getItem("vaultData") || "{}"
+  );
+  if(valid(old.savings) && old.savings > 0)
+    d.savings.push({
+      id:uid(),name:"Existing savings",
+      category:"General",balance:old.savings
+    });
+  if(valid(old.investments) && old.investments > 0)
+    d.investments.push({
+      id:uid(),name:"Existing investments",
+      category:"Other",cost:old.investments,
+      value:old.investments
+    });
+  if(valid(old.debt) && old.debt > 0)
+    d.debts.push({
+      id:uid(),name:"Existing debt",
+      reason:"Previous balance",
+      category:"Other",original:old.debt,
+      balance:old.debt,rate:0,minimum:0,
+      due:"",target:"",notes:""
+    });
+  return d;
+}
+
+function validData(d) {
+  if(!d || d.version !== 1) return false;
+  const keys = ["savings","investments","debts",
+    "goals","history","snapshots"];
+  if(!keys.every(k=>Array.isArray(d[k]))) return false;
+  const record = x => x &&
+    typeof x.id === "string" &&
+    /^[a-zA-Z0-9-]+$/.test(x.id) &&
+    typeof x.name === "string";
+  for(const k of keys.slice(0,4)) {
+    if(!d[k].every(record)) return false;
+    if(new Set(d[k].map(x=>x.id)).size !== d[k].length)
+      return false;
+  }
+  return d.savings.every(x=>valid(x.balance)) &&
+    d.investments.every(x=>valid(x.cost)&&valid(x.value)) &&
+    d.debts.every(x=>valid(x.original)&&valid(x.balance)&&
+      valid(x.rate)&&valid(x.minimum)) &&
+    d.goals.every(x=>valid(x.target)&&x.target>0&&
+      typeof x.deadline==="string"&&
+      Number.isFinite(Date.parse(x.deadline))&&
+      d.savings.some(a=>a.id===x.account)) &&
+    d.history.every(x=>x&&typeof x.name==="string"&&
+      typeof x.type==="string"&&valid(x.amount)&&
+      typeof x.date==="string") &&
+    d.snapshots.every(x=>x&&
+      typeof x.date==="string"&&Number.isFinite(x.value));
+}
+
+try {
+  const saved = localStorage.getItem(KEY);
+  data = saved ? JSON.parse(saved) : migrate();
+  if(!validData(data)) throw Error("Invalid data");
+} catch(e) {
+  data = fresh();
+  storageOK = false;
+  alert("Saved data could not be loaded. Editing is disabled to protect existing records.");
+}
+
+function total(key,field) {
+  return round(data[key].reduce((s,x)=>s+x[field],0));
+}
+function net() {
+  return round(total("savings","balance")+
+    total("investments","value")-
+    total("debts","balance"));
+}
+function snapshot() {
+  const d = today();
+  data.snapshots = data.snapshots.filter(x=>x.date!==d);
+  data.snapshots.push({date:d,value:net()});
+  data.snapshots.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function change(fn) {
+  if(!storageOK) {
+    alert("Storage unavailable. No changes saved.");
+    return false;
+  }
+  const previous = JSON.stringify(data);
+  try {
+    fn();
+    snapshot();
+    if(!validData(data)) throw Error("Invalid record");
+    localStorage.setItem(KEY,JSON.stringify(data));
+    render();
+    return true;
+  } catch(e) {
+    data = JSON.parse(previous);
+    alert("Unable to save this change.");
+    return false;
+  }
+}
+function log(name,type,amount) {
+  data.history.unshift({
+    name,type,amount:round(amount),
+    date:new Date().toISOString()
   });
 }
 
+function openPage(p) {
+  page=p;
+  render();
+  window.scrollTo(0,0);
+}
+function togglePrivacy() {
+  hidden=!hidden;
+  $("privacy").textContent=hidden?"Show":"Hide";
+  render();
+}
+function heading(label,value,color="") {
+  return `<div class="label">${label}</div>
+    <div class="balance ${color}">${money(value)}</div>`;
+}
+function btn(text,action,cls="secondary") {
+  return `<button class="${cls}" onclick="${action}">
+    ${text}</button>`;
+}
+function empty(text) {
+  return `<div class="card muted">${text}</div>`;
+}
+function progress(percent) {
+  return `<div class="progress"><div style="width:${
+    Math.max(0,Math.min(100,percent))
+  }%"></div></div>`;
+}
+
+function goalCard(g) {
+  const a=data.savings.find(x=>x.id===g.account);
+  const saved=a?a.balance:0;
+  const left=Math.max(0,g.target-saved);
+  const pct=saved/g.target*100;
+  const days=Math.max(0,Math.round(
+    (Date.parse(g.deadline)-Date.parse(today()))/86400000
+  ));
+  return `<div class="card">
+    <h3>${esc(g.name)}</h3>
+    <small>${esc(a?.name||"Account")} · ${esc(g.deadline)}</small>
+    <p class="amount green">${money(saved)} / ${money(g.target)}</p>
+    ${progress(hidden?0:pct)}
+    <small>${hidden?"Hidden":Math.min(100,pct).toFixed(1)+"% complete"}
+      · ${money(left)} remaining</small>
+    <hr>
+    ${left===0?'<p class="green">Goal completed!</p>':
+      days===0?'<p class="red">Deadline reached</p>':
+      `<small>${days} days remaining</small>
+       <p>Daily: ${money(Math.ceil(left/days*100)/100)}<br>
+       Weekly: ${money(Math.ceil(left/Math.ceil(days/7)*100)/100)}<br>
+       Monthly: ${money(Math.ceil(left/Math.ceil(days/30.4375)*100)/100)}</p>`}
+    <div class="actions">
+      ${btn("Edit",`edit('goals','${g.id}')`)}
+      ${btn("Delete",`remove('goals','${g.id}')`,"danger")}
+    </div>
+  </div>`;
+}
+
+function home() {
+  return heading("TOTAL NET WORTH",net())+
+    `<div class="green">Build your future.</div>
+    <h2>Financial overview</h2>`+
+    [
+      ["Savings","savings","balance","green"],
+      ["Investments","investments","value","blue"],
+      ["Debt","debts","balance","red"]
+    ].map(([name,key,field,color])=>`
+      <div class="card" onclick="openPage('${key}')">
+        <div class="row"><h3>${name}</h3>
+        <div class="amount ${color}">${money(total(key,field))}</div></div>
+        <small>${data[key].length} records</small>
+      </div>`).join("")+
+    `<h2>Active challenges</h2>`+
+    (data.goals.length?data.goals.map(goalCard).join(""):
+      empty("Create your first savings challenge."))+
+    btn("+ New challenge","edit('goals')","primary")+
+    `<h2>Net worth history</h2>${chart()}`;
+}
+
+function savings() {
+  return heading("TOTAL SAVINGS",total("savings","balance"),"green")+
+    btn("+ Add savings account","edit('savings')","primary")+
+    `<h2>My accounts</h2>`+
+    (data.savings.length?data.savings.map(a=>`
+      <div class="card">
+        <h3>${esc(a.name)}</h3>
+        <small>${esc(a.category)}</small>
+        <p class="amount green">${money(a.balance)}</p>
+        <div class="actions">
+          ${btn("Deposit",`transaction('savings','${a.id}','Deposit')`)}
+          ${btn("Withdraw",`transaction('savings','${a.id}','Withdrawal')`)}
+        </div>
+        <div class="actions">
+          ${btn("Edit",`edit('savings','${a.id}')`)}
+          ${btn("Delete",`remove('savings','${a.id}')`,"danger")}
+        </div>
+      </div>`).join(""):empty("No savings accounts."))+
+    `<h2>Savings challenges</h2>`+
+    btn("+ Create challenge","edit('goals')","primary")+
+    data.goals.map(goalCard).join("");
+}
+
+function investments() {
+  const gain=total("investments","value")-total("investments","cost");
+  return heading("PORTFOLIO VALUE",total("investments","value"),"blue")+
+    `<p class="${gain>=0?"green":"red"}">Unrealized profit/loss: ${money(gain)}</p>`+
+    btn("+ Add investment","edit('investments')","primary")+
+    (data.investments.length?data.investments.map(a=>`
+      <div class="card">
+        <h3>${esc(a.name)}</h3>
+        <small>${esc(a.category)}</small>
+        <p class="amount blue">${money(a.value)}</p>
+        <div class="grid">
+          <div><small>Purchase cost</small><p>${money(a.cost)}</p></div>
+          <div><small>Profit / loss</small>
+          <p class="${a.value>=a.cost?"green":"red"}">${money(a.value-a.cost)}</p></div>
+        </div>
+        <div class="actions">
+          ${btn("Edit / update value",`edit('investments','${a.id}')`)}
+          ${btn("Delete",`remove('investments','${a.id}')`,"danger")}
+        </div>
+      </div>`).join(""):empty("No investments yet."));
+}
+
+function debts() {
+  return heading("OUTSTANDING DEBT",total("debts","balance"),"red")+
+    btn("+ Add new debt","edit('debts')","primary")+
+    (data.debts.length?data.debts.map(a=>{
+      const pct=a.original>0?
+        Math.max(0,100*(1-a.balance/a.original)):0;
+      return `<div class="card">
+        <h3>${esc(a.name)}</h3>
+        <small>${esc(a.category)} · ${esc(a.reason)}</small>
+        <p class="amount red">${money(a.balance)}</p>
+        ${progress(hidden?0:pct)}
+        <small>${hidden?"Hidden":pct.toFixed(1)+"% below original balance"}</small>
+        <div class="grid">
+          <div><small>Original debt</small><p>${money(a.original)}</p></div>
+          <div><small>APR</small><p>${a.rate}%</p></div>
+          <div><small>Minimum payment</small><p>${money(a.minimum)}</p></div>
+          <div><small>Next due date</small><p>${esc(a.due||"Not set")}</p></div>
+        </div>
+        <small>Payoff target: ${esc(a.target||"Not set")}</small>
+        <p class="muted">${esc(a.notes)}</p>
+        ${a.balance>0?btn("Record payment",`transaction('debts','${a.id}','Payment')`,"primary"):
+          '<p class="green">Paid off</p>'}
+        <div class="actions">
+          ${btn("Edit",`edit('debts','${a.id}')`)}
+          ${btn("Delete",`remove('debts','${a.id}')`,"danger")}
+        </div>
+      </div>`;
+    }).join(""):empty("No debts recorded."));
+}
+
+function chart() {
+  if(hidden) return empty("Balances hidden.");
+  const points=data.snapshots.slice(-30);
+  if(points.length<2) return empty("History builds as you update your finances on different days.");
+  const values=points.map(x=>x.value);
+  const lo=Math.min(...values);
+  const hi=Math.max(...values);
+  const coords=values.map((v,i)=>
+    `${15+i*290/(values.length-1)},${105-(v-lo)/(hi-lo||1)*90}`
+  ).join(" ");
+  return `<div class="card">
+    <svg viewBox="0 0 320 120" role="img" aria-label="Net worth trend">
+      <polyline points="${coords}" fill="none" stroke="#10B981"
+        stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <div class="row"><small>${esc(points[0].date)}</small>
+      <small>${esc(points.at(-1).date)}</small></div>
+    <p>Change: ${money(values.at(-1)-values[0])}</p>
+  </div>`;
+}
+
+function history() {
+  return `<h2>Financial history</h2>${chart()}
+    <h2>Activity</h2>`+
+    (data.history.length?data.history.map(x=>`
+      <div class="card">
+        <div class="row">
+          <div><h3>${esc(x.name)}</h3>
+          <small>${esc(x.type)}</small></div>
+          <strong>${money(x.amount)}</strong>
+        </div>
+        <small>${esc(new Date(x.date).toLocaleString())}</small>
+      </div>`).join(""):empty("No activity recorded."));
+}
+
+function settings() {
+  return `<h2>Settings</h2>
+    <div class="card"><h3>VAULT 1.0</h3>
+      <small>Personal wealth management</small>
+    </div>
+    <div class="card"><h3>Data and backups</h3>
+      <p class="muted">Your records are stored in this browser.
+      No bank connection or automatic synchronization.
+      Export backups regularly.</p>
+      ${btn("Export backup","exportBackup()","primary")}
+      ${btn("Import backup","document.getElementById('backupFile').click()")}
+    </div>
+    <div class="card"><h3>Privacy</h3>
+      <p class="muted">Hide balances using the header button.
+      This is not a password lock or encryption.
+      The website and its source code are public.</p>
+    </div>
+    <div class="card"><h3>Reset VAULT</h3>
+      <p class="muted">Permanently remove all records from this browser.</p>
+      ${btn("Erase all data","resetData()","danger")}
+    </div>`;
+}
+
 function render() {
-  const netWorth =
-    data.savings + data.investments - data.debt;
-
-  document.getElementById("netWorth").textContent =
-    money(netWorth);
-
-  document.getElementById("homeSavings").textContent =
-    money(data.savings);
-
-  document.getElementById("homeInvestments").textContent =
-    money(data.investments);
-
-  document.getElementById("homeDebt").textContent =
-    money(data.debt);
-
-  document.getElementById("savingsTotal").textContent =
-    money(data.savings);
-
-  document.getElementById("investmentsTotal").textContent =
-    money(data.investments);
-
-  document.getElementById("debtTotal").textContent =
-    money(data.debt);
+  const pages={home,savings,investments,debts,history,settings};
+  $("screen").innerHTML=pages[page]();
+  $("navigation").innerHTML=[
+    ["home","⌂","Home"],
+    ["savings","$","Savings"],
+    ["investments","↗","Invest"],
+    ["debts","−","Debt"],
+    ["history","≋","History"],
+    ["settings","⚙","Settings"]
+  ].map(([key,icon,label])=>
+    `<button class="${page===key?"active":""}"
+      onclick="openPage('${key}')"><b>${icon}</b>${label}</button>`
+  ).join("");
 }
 
-function openPage(page) {
-  document.querySelectorAll(".page").forEach(
-    item => item.classList.remove("active")
-  );
+function field(name,label,value="",type="text",required=true) {
+  return `<label>${esc(label)}
+    <input name="${name}" type="${type}" value="${esc(value)}"
+    ${type==="number"?'min="0" max="1000000000000" step="0.01" inputmode="decimal"':""}
+    ${required?"required":""}></label>`;
+}
+function select(name,label,options,value) {
+  return `<label>${esc(label)}<select name="${name}">
+    ${options.map(([v,t])=>`<option value="${esc(v)}"
+      ${v===value?"selected":""}>${esc(t)}</option>`).join("")}
+    </select></label>`;
+}
+function category(options,value) {
+  return select("category","Category",options.map(x=>[x,x]),value);
+}
+function modal(title,html,handler) {
+  $("modalTitle").textContent=title;
+  $("fields").innerHTML=html;
+  $("editor").onsubmit=e=>{
+    e.preventDefault();
+    const f=Object.fromEntries(new FormData(e.target));
+    if(handler(f)) closeModal();
+  };
+  $("modal").showModal();
+}
+function closeModal() { $("modal").close(); }
 
-  document.querySelectorAll("nav button").forEach(
-    item => item.classList.remove("active")
-  );
-
-  document.getElementById(page)
-    .classList.add("active");
-
-  document.getElementById("nav-" + page)
-    .classList.add("active");
-
-  document.getElementById("status").textContent = "";
-
-  const input = document.getElementById(page + "Input");
-
-  if (input) {
-    input.value = data[page];
+function edit(key,id) {
+  const old=data[key].find(x=>x.id===id)||{};
+  let html=field("name",key==="debts"?"Debt name / lender":"Name",old.name);
+  if(key==="savings") {
+    html+=category(["Bank savings","Emergency fund","Cash","General","Other"],old.category);
+    html+=field("balance","Current balance",old.balance??0,"number");
   }
-
-  window.scrollTo(0, 0);
+  if(key==="investments") {
+    html+=category(["Sports cards","Stocks","Crypto","Gold","Real estate","Other"],old.category);
+    html+=field("cost","Total purchase cost",old.cost??0,"number");
+    html+=field("value","Current market value",old.value??0,"number");
+  }
+  if(key==="debts") {
+    html+=category(["Credit card","Car loan","Family loan","Personal loan","Other"],old.category);
+    html+=field("reason","What is this debt from?",old.reason);
+    html+=field("original","Original amount owed",old.original??0,"number");
+    html+=field("balance","Current balance",old.balance??0,"number");
+    html+=field("rate","Annual interest rate (%)",old.rate??0,"number");
+    html+=field("minimum","Minimum monthly payment",old.minimum??0,"number");
+    html+=field("due","Next payment due",old.due,"date",false);
+    html+=field("target","Target payoff date",old.target,"date",false);
+    html+=field("notes","Personal notes",old.notes,"text",false);
+  }
+  if(key==="goals") {
+    if(!data.savings.length) {
+      alert("Create a savings account first.");
+      openPage("savings");
+      return;
+    }
+    html+=select("account","Linked savings account",
+      data.savings.map(a=>[a.id,a.name]),old.account);
+    html+=field("target","Savings target",old.target??1000,"number");
+    html+=field("deadline","Deadline",old.deadline||today(),"date");
+    html+='<p class="muted">Goals track linked account balances and do not add extra money to net worth.</p>';
+  }
+  modal(id?"Edit record":"Add new record",html,f=>{
+    if(!f.name.trim()) {
+      alert("Enter a name.");
+      return false;
+    }
+    const item={...f,name:f.name.trim(),id:id||uid()};
+    for(const k of ["balance","cost","value","original","rate","minimum"])
+      if(k in item) item[k]=round(Number(item[k]));
+    if(key==="goals") {
+      item.target=round(Number(item.target));
+      if(item.target<=0) {
+        alert("Target must be greater than zero.");
+        return false;
+      }
+    }
+    return change(()=>{
+      const i=data[key].findIndex(x=>x.id===id);
+      if(i>=0) data[key][i]=item;
+      else data[key].push(item);
+      log(item.name,id?"Record updated":"Record created",
+        item.balance??item.value??item.target??0);
+    });
+  });
 }
 
-function saveBalance(type) {
-  const input = document.getElementById(type + "Input");
-  const value = Number(input.value);
+function transaction(key,id,type) {
+  const a=data[key].find(x=>x.id===id);
+  let html=field("amount",type==="Payment"?"Total payment":"Amount","","number");
+  if(type==="Payment") {
+    html+=field("interest","Interest / fees included",0,"number");
+    html+=select("source","Payment source",[
+      ["","Outside tracked savings"],
+      ...data.savings.map(s=>[s.id,s.name])
+    ],"");
+  }
+  modal(type+" — "+a.name,html,f=>{
+    const amount=round(Number(f.amount));
+    const interest=round(Number(f.interest||0));
+    const principal=round(amount-interest);
+    const source=data.savings.find(s=>s.id===f.source);
+    if(amount<=0||interest>amount||
+      (type==="Withdrawal"&&amount>a.balance)||
+      (type==="Payment"&&principal>a.balance)||
+      (source&&amount>source.balance)) {
+      alert("Check the amount and available balance.");
+      return false;
+    }
+    return change(()=>{
+      if(type==="Deposit") a.balance=round(a.balance+amount);
+      if(type==="Withdrawal") a.balance=round(a.balance-amount);
+      if(type==="Payment") {
+        a.balance=round(a.balance-principal);
+        if(source) {
+          source.balance=round(source.balance-amount);
+          log(source.name,"Debt payment withdrawal",amount);
+        }
+      }
+      log(a.name,type,amount);
+      if(interest>0) log(a.name,"Interest / fees included",interest);
+    });
+  });
+}
 
-  if (
-    input.value.trim() === "" ||
-    !input.checkValidity() ||
-    !Number.isFinite(value) ||
-    value < 0
-  ) {
-    alert("Please enter a valid positive amount or zero.");
+function remove(key,id) {
+  const a=data[key].find(x=>x.id===id);
+  if(key==="savings"&&data.goals.some(g=>g.account===id)) {
+    alert("Delete or relink the associated savings goals first.");
     return;
   }
-
-  const updated = {
-    ...data,
-    [type]: Math.round(value * 100) / 100
-  };
-
-  try {
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify(updated)
-    );
-
-    data = updated;
-    render();
-
-    document.getElementById("status").textContent =
-      "Balance saved successfully.";
-
-  } catch (error) {
-    alert("Unable to save. Check your browser storage settings.");
-  }
+  if(!confirm("Delete "+a.name+"?")) return;
+  change(()=>{
+    data[key]=data[key].filter(x=>x.id!==id);
+    log(a.name,"Record deleted",a.balance??a.value??a.target??0);
+  });
 }
 
+function exportBackup() {
+  const blob=new Blob([JSON.stringify(data,null,2)],
+    {type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="VAULT-backup-"+today()+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("backupFile").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  try {
+    if(file.size>10000000) throw Error("File too large");
+    const imported=JSON.parse(await file.text());
+    if(!validData(imported)) throw Error("Invalid backup");
+    if(confirm("Replace all current VAULT records with this backup?")) {
+      localStorage.setItem(KEY,JSON.stringify(imported));
+      data=imported;
+      storageOK=true;
+      render();
+      alert("Backup imported.");
+    }
+  } catch(err) { alert("Unable to import this backup."); }
+  e.target.value="";
+};
+function resetData() {
+  if(!confirm("Erase all VAULT records?")) return;
+  if(!confirm("This cannot be undone without a backup. Continue?")) return;
+  change(()=>{data=fresh();});
+}
+
+if(storageOK) {
+  try {
+    snapshot();
+    localStorage.setItem(KEY,JSON.stringify(data));
+  } catch(e) {
+    storageOK=false;
+    alert("Browser storage unavailable.");
+  }
+}
 render();
 </script>
-
 </body>
 </html>
